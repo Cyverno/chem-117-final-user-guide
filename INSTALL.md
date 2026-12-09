@@ -30,3 +30,10 @@ On the calculator press **PRGM**, choose **CHEMFIN**, and press **ENTER** twice.
 Check that `CHEMFIN` and 30 `ZF...` programs are listed. If one is missing, send it again.
 
 See the [README](README.md) for how to use the app. Press-to-Test mode turns off all programs.
+
+## Other apps in this repo
+
+The same steps work for the earlier apps. Load every file from the one folder for your calculator:
+
+- [Midterm 1](midterm-1-oct17): `programs-ti84-plus-ce` or `programs-ti84-plus`, then run `CHEM117`.
+- [Midterm 2](midterm-2-nov17): `programs-ti84-plus-ce` (the Evo folder needs TI Connect Evo), then run `CHEMMT2`.

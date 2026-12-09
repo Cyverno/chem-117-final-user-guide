@@ -38,7 +38,7 @@ answers rounded to 4 significant figures.
 
 ## 0. Get the app
 
-The calculator files and loading instructions are in [INSTALL.md](INSTALL.md).
+The calculator files and loading instructions are in [INSTALL.md](INSTALL.md). The earlier apps are in [midterm-1-oct17](midterm-1-oct17) (chapters 1 to 7) and [midterm-2-nov17](midterm-2-nov17) (chapters 8, 10, 12, 13, 14), each with its own guide.
 
 ## 1. Start and quit
 
