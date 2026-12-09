@@ -101,7 +101,7 @@ Each chapter menu starts with **NOTES**, then that chapter's solvers, and ends w
 | Go back one menu | the **◄BACK** item. Shortcut: **up** jumps to the last item, then **ENTER** |
 | Answer a prompt | type the value and press **ENTER** |
 | Leave a results screen | any key (`[ENTER]` in the bottom corner means it's waiting) |
-| Notes: next page | **ENTER**, **down** or **right** |
+| Notes: next page | **ENTER**, **down**, **right**, or any other key except CLEAR, up and left |
 | Notes: previous page | **up** or **left** |
 | Notes: leave | **CLEAR**, or go to the next page from the last one |
 | Stop the app at any time | **ON**, then **1: Quit** |
@@ -126,7 +126,8 @@ an error screen.
 | Temperatures | in kelvin; for °C add 273.15 | `25+273.15` |
 
 Values must be between 1E-15 and 1E15 (or 0). That keeps every formula from overflowing.
-Prompts for K, Q, W, A, Ka, Kb and particle counts take any size.
+Prompts for equilibrium constants (K, Ka, Kb, Kc, Kp), Q, W, A, [H3O+] and [OH-], frequencies,
+photon energies, work functions and particle counts take any positive size.
 
 ### Formulas
 
@@ -244,8 +245,9 @@ hybridization, polarity and intermolecular forces.
 
 Asks how many elements (2 to 5), then for each one its symbol and its mass or percent
 (`SYMBOL=`, `MASS OR % (>0)=`). At the end it asks for the molar mass (0 to skip). It shows
-the mole ratios, the empirical formula, and, when you gave a molar mass, the molecular
-formula.
+the empirical formula and its mass, the molecular formula (when you gave a molar mass that
+is a whole multiple of the empirical mass), and the mole ratios (smallest = 1). If no small
+whole-number ratio fits, it says so and suggests checking the data or using more digits.
 
 *Example:* K 47 %, C 14.5 %, O 38.5 % with molar mass 166.22 gives the empirical formula
 `KCO2` and the molecular formula `K2C2O4`.
@@ -276,11 +278,12 @@ compound, the product is 82 g/mol, all coefficients 1: `LIMITING: REACTANT 1` an
 - **PHOTOELECTRIC EFFECT:** KE of the ejected electron from the light's λ and the work
   function Φ (says `NO e- EJECTED` below threshold); threshold λ0 from Φ; or Φ from λ0.
 - **BOHR H ATOM:** initial and final n (1 to 12). Shows ΔE, λ, whether light is emitted or
-  absorbed, and the series (Lyman, Balmer or Paschen) when it ends on n = 1, 2 or 3.
+  absorbed, and the series (Lyman, Balmer or Paschen) when the lower level is n = 1, 2 or 3.
 
 #### ELECTRON CONFIG.
 
-Type an element symbol or its atomic number (1 to 86), then the charge (0 for the atom).
+Type an element symbol or its atomic number (1 to 86), then the charge (0 for the atom, from
+-8 to 8).
 It shows the electron count, the configuration in noble-gas notation (with the exceptions
 Cr, Cu, Nb, Mo, Ru, Rh, Pd, Ag, La, Ce, Gd, Pt and Au), the valence electrons, the unpaired
 electrons, and paramagnetic or diamagnetic. Cations lose electrons from the highest n first.
@@ -290,8 +293,12 @@ electrons, and paramagnetic or diamagnetic. Cations lose electrons from the high
 #### SHAPE & HYBRIDIZATION
 
 Asks for the number of bonded atoms (1 to 6) and lone pairs on the central atom (0 to 3),
-and for some shapes whether the outer atoms are all the same. It shows the shape and bond
-angle, the hybridization, and polar or nonpolar. `1` then asks again, `2` goes back.
+then, when there are 2 or more bonded atoms, whether the outer atoms are all the same
+(`1` = same, `2` = not). Count a double or triple bond as 1. It shows the number of electron
+groups, the electron geometry, the molecular shape, the hybridization, the bond angle, and
+POLAR or NONPOLAR. After a key press it asks `1=ANOTHER  2=BACK`. A combination that
+doesn't exist (like 6 bonded atoms with 1 lone pair) gets a message instead. With 1 bonded
+atom (a diatomic like HF) it just says `LINEAR, 180` and asks again.
 
 *Example:* 5 bonded, 0 lone pairs: `TRIG. BIPYRAMID`, `sp3d`, `NONPOLAR`.
 
@@ -588,9 +595,10 @@ Le Chatelier, ICE table steps, K, ΔG° and temperature.
 
 #### K OR Q, WHICH WAY?
 
-Type the number of reactants and products, then each one's coefficient and concentration (or
-pressure). It shows the value of K or Q. Then type K to compare: it says whether the
-reaction shifts left, right, or is at equilibrium.
+Type the number of reactants and products (0 to 6 each), then each one's coefficient and
+concentration (or pressure). It shows the value of K or Q, then asks `1 YES (Q VS K)` or
+`2 NO`. If you choose 1, type K: it says whether the reaction shifts left, right, or is at
+equilibrium.
 
 #### ICE TABLE SOLVER
 
@@ -783,7 +791,7 @@ Leaves the app and deletes its temporary lists and matrices.
 
 - Formulas: elements 1 to 86, nested parentheses, one hydrate dot (`*`).
 - Electron configurations: atomic numbers 1 to 86 (the known exceptions are built in).
-- Values from 1E-15 to 1E15, except K, Q, W, A, Ka, Kb and particle counts.
+- Values from 1E-15 to 1E15, except the prompts listed under [Typing in values](#4-typing-in-values) that take any positive size.
 - Up to 3 reactants and 3 products in the ICE table, and 3 reactants in the rate-law tool.
 - Up to 2 reactants in the % yield tool, 2 to 5 elements in the empirical formula tool.
 - Weak acid and base tools use the exact quadratic; titration and buffer tools assume the
@@ -797,7 +805,7 @@ Leaves the app and deletes its temporary lists and matrices.
 | The screen doesn't change | Look for the busy indicator in the status bar and wait. If it's been more than a few seconds, press **ON**, then **1: Quit**. |
 | `ERR:UNDEFINED` right after picking a menu item | One of the 31 programs is missing. Load all of them again (see [Setup](#11-setup-loading-the-app)). |
 | `ERR:ARCHIVED`, or a program marked `*` in PRGM | A program is in Archive. Press **2nd**, **MEM**, **Mem Mgmt/Del**, open the programs, highlight it and press **ENTER** to move it to RAM. |
-| `ERR:MEMORY` | Free some RAM: archive or delete programs you don't need. The app needs about 113 KB. |
+| `ERR:MEMORY` | Free some RAM: archive or delete programs you don't need. The app needs about 115 KB. |
 | A message like `NOT A NUMBER` | The value you typed isn't valid. See [Typing in values](#4-typing-in-values) and type it again. |
 | A formula gives a strange molar mass | In all caps, CO is read as C + O. Type cobalt as `Co`. Check the parentheses. |
 | `NO ELEMENTS FOUND` | The symbol wasn't recognized. Use the one or two letter symbol or the atomic number. |
@@ -810,7 +818,7 @@ The app is 31 files: `CHEMFIN` and 30 programs whose names start with `ZF`. Load
 1. Install **TI Connect CE** (free from Texas Instruments) on a computer.
 2. Connect the calculator with its USB cable and open the **Calculator Explorer**.
 3. Drag in all 31 `.8xp` files. If asked, send them to **RAM**, not Archive. They need about
-   113 KB, so archive other programs first if the calculator is short of room (**2nd**,
+   115 KB, so archive other programs first if the calculator is short of room (**2nd**,
    **MEM**, **2: Mem Mgmt/Del**).
 4. Press **PRGM** and check that `CHEMFIN` and the 30 `ZF` programs are listed.
 
