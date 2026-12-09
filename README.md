@@ -36,6 +36,10 @@ answers rounded to 4 significant figures.
 10. [Troubleshooting](#10-troubleshooting)
 11. [Setup: loading the app](#11-setup-loading-the-app)
 
+## 0. Get the app
+
+The calculator files and loading instructions are in [INSTALL.md](INSTALL.md).
+
 ## 1. Start and quit
 
 ### Start the app
